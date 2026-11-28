@@ -1444,19 +1444,19 @@ int encode(Instruction *inst, const char *operands, int addr, int base, const ch
             if (imm < 0) { errs++; imm = 0; }
         }
 
-        if (imm < -8 || imm > 7) {
+        if (imm < -16 || imm > 15) {
             error_msg(filename, line_num, source, cols[0], strlen(args[0]), LEVEL_ERROR,
-                      "Jump offset %d out of range (-8..7).", imm);
+                      "Jump offset %d out of range (-16..15).", imm);
             errs++;
             imm = 0;
         }
 
-        uint8_t imm4 = (uint8_t)(imm & 0xF); // 4 位补码
-        uint8_t s = (imm4 >> 3) & 0x1;       // 符号位 -> bit4
-
-        code |= (uint8_t)(s << 4);
-        code |= (uint8_t)(((imm4 >> 2) & 0x3) << 2); // imm[3:2]
-        code |= (uint8_t)(imm4 & 0x3);               // imm[1:0]
+        uint8_t imm5 = (uint8_t)(imm & 0x1F);   // 5 位补码低 5 位
+        uint8_t s    = (imm5 >> 4) & 0x1;       // 符号位 -> bit4
+        
+        code |= (s << 4);
+        code |= ((imm5 >> 2) & 0x3) << 2;       // imm[3:2] -> bit3:2
+        code |= (imm5 & 0x3);                   // imm[1:0] -> bit1:0
     } break;
 
     case FMT_LDI: {
