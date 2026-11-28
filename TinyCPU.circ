@@ -90,7 +90,7 @@
     <a name="appearance" val="logisim_evolution"/>
     <a name="circuit" val="main"/>
     <a name="circuitnamedboxfixedsize" val="true"/>
-    <a name="simulationFrequency" val="2048000.0"/>
+    <a name="simulationFrequency" val="1000.0"/>
     <comp lib="0" loc="(1050,410)" name="Tunnel">
       <a name="label" val="RST"/>
     </comp>
@@ -606,8 +606,8 @@
       <a name="appearance" val="logisim_evolution"/>
       <a name="contents">addr/data: 12 8
 ca 11 c4 a8 61 ec 7e cc
-7e 5 99 c8 cc 4b 22 3a
-80
+7e 5 97 c8 cc 4b 22 3a
+a0
 </a>
     </comp>
     <comp lib="5" loc="(880,360)" name="D Flip-Flop">
@@ -1518,8 +1518,8 @@ ca 11 c4 a8 61 ec 7e cc
       <a name="appearance" val="logisim_evolution"/>
       <a name="contents">addr/data: 12 8
 ca 11 c4 a8 61 ec 7e cc
-7e 5 99 c8 cc 4b 22 3a
-80
+7e 5 97 c8 cc 4b 22 3a
+a0
 </a>
     </comp>
     <comp lib="7" loc="(1340,920)" name="74157"/>
@@ -1587,16 +1587,16 @@ ca 11 c4 a8 61 ec 7e cc
     <comp lib="9" loc="(2065,2560)" name="Text">
       <a name="text" val="复用：寄存器译码器"/>
     </comp>
-    <comp lib="9" loc="(2594,1044)" name="Text">
+    <comp lib="9" loc="(2590,1040)" name="Text">
       <a name="text" val="复用"/>
     </comp>
-    <comp lib="9" loc="(2783,1568)" name="Text">
+    <comp lib="9" loc="(2780,1565)" name="Text">
       <a name="text" val="复用"/>
     </comp>
-    <comp lib="9" loc="(3145,2526)" name="Text">
+    <comp lib="9" loc="(3145,2525)" name="Text">
       <a name="text" val="复用：RAM_WE"/>
     </comp>
-    <comp lib="9" loc="(602,316)" name="Text">
+    <comp lib="9" loc="(600,315)" name="Text">
       <a name="text" val="复用"/>
     </comp>
     <comp loc="(1080,220)" name="CU_74"/>
