@@ -20,7 +20,7 @@ uint8_t  rom [ROM_SIZE];  // 4096 个 ROM 单元
 bool zf, cf;    // 标志位
 uint8_t  pc;    // 程序计数器
 
-void read_rom (const FILE *fp)   ;
+void read_rom (FILE *fp)         ;
 void run      (const uint8_t ins);
 void add      (int rd, int rs)   ;
 void adc      (int rd, int rs)   ;
@@ -73,7 +73,7 @@ int main(int argc, char *argv[])
 }
 
 // 读取 ROM 文件
-void read_rom(const FILE *fp)
+void read_rom(FILE *fp)
 {
     for (int i = 0, ch = 0; i < ROM_SIZE; i++)
     {
