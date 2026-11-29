@@ -92,7 +92,7 @@ void read_rom(FILE *fp)
 
 void print_state(void)
 {
-    system("cls");
+    fputs("\033[H", stdout);
     printf("R0: %1x  R1: %1x  R2: %1x  R3: %1x \n", reg[0], reg[1], reg[2], reg[3]);
     printf("PC: %2x ZF: %1x  CF: %1x  \n", pc, zf, cf);
     puts("RAM:");
@@ -206,7 +206,7 @@ void xor(int rd, int rs)
 // 执行 LOAD 指令
 void load(int ptr, int rd)
 {
-    reg[rd] = ram[(io[0] <<4) | ptr]; // 从内存加载数据到寄存器
+    reg[rd] = ram[(io[0] <<4) | reg[ptr]]; // 从内存加载数据到寄存器
     reg[rd] &= 0x0F;
     pc++; // 更新程序计数器
 }
@@ -214,7 +214,7 @@ void load(int ptr, int rd)
 // 执行 IN 指令
 void in(int ptr, int rd)
 {
-    reg[rd] = io[ptr]; // 从 I/O 端口读取数据到寄存器
+    reg[rd] = io[reg[ptr]]; // 从 I/O 端口读取数据到寄存器
     reg[rd] &= 0x0F;
     pc++; // 更新程序计数器
 }
@@ -222,14 +222,14 @@ void in(int ptr, int rd)
 // 执行 STORE 指令
 void store(int ptr, int rs)
 {
-    ram[(io[0] <<4) | ptr] = reg[rs]; // 将寄存器数据存储到内存
+    ram[(io[0] <<4) | reg[ptr]] = reg[rs]; // 将寄存器数据存储到内存
     pc++; // 更新程序计数器
 }
 
 // 执行 OUT 指令
 void out(int ptr, int rs)
 {
-    io[ptr] = reg[rs]; // 将寄存器数据输出到 I/O 端口
+    io[reg[ptr]] = reg[rs]; // 将寄存器数据输出到 I/O 端口
     pc++; // 更新程序计数器
 }
 
