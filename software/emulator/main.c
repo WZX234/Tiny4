@@ -186,6 +186,7 @@ void xor(int rd, int rs)
 void load(int ptr, int rd)
 {
     reg[rd] = ram[(io[0] <<4) | ptr]; // 从内存加载数据到寄存器
+    reg[rd] &= 0x0F;
     pc++; // 更新程序计数器
 }
 
@@ -193,6 +194,7 @@ void load(int ptr, int rd)
 void in(int ptr, int rd)
 {
     reg[rd] = io[ptr]; // 从 I/O 端口读取数据到寄存器
+    reg[rd] &= 0x0F;
     pc++; // 更新程序计数器
 }
 
@@ -228,5 +230,6 @@ void jc(int imm)
 void ldi(int rd, int imm)
 {
     reg[rd] = imm; // 将立即数加载到寄存器
+    reg[rd] &= 0x0F;
     pc++; // 更新程序计数器
 }
