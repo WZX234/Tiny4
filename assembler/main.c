@@ -47,8 +47,6 @@
 #define MAX_ERRORS 100
 
 #define INSTRUCTION_BYTES 1       // 每条指令 1 字节
-#define LOGISIM_WORDS_PER_LINE 16 // 每行 16 个字
-#define LOGISIM_MAX_WORDS 4096    // 最大 4K 字
 
 typedef struct {
     const char *mnemonic; // 指令助记符
@@ -1980,33 +1978,13 @@ static int write_hex(FILE *out)
     return 0;
 }
 
-// ---------------- logisim：v3.0 hex words addressed ----------------
-// 地址按字节计；每行 16 个字（=32 字节）；数据补零到 64KB
+// -------------------- logisim：v2.0 raw --------------------
 static int write_logisim(FILE *out)
 {
-    if (fprintf(out, "v3.0 hex words addressed\n") < 0)
+    if (fprintf(out, "v2.0 raw\n") < 0)
         return -1;
-
-    int total_words = g_word_count > LOGISIM_MAX_WORDS ? g_word_count : LOGISIM_MAX_WORDS;
-    int words_per_line = LOGISIM_WORDS_PER_LINE;
-
-    for (int base = 0; base < total_words; base += words_per_line) {
-        if (fprintf(out, "%04x: ", (unsigned int)base) < 0)
-            return -1;
-
-        for (int k = 0; k < words_per_line; k++) {
-            int idx = base + k;
-            uint8_t w = (idx < g_word_count) ? g_words[idx] : 0x00;
-            if (fprintf(out, "%02x", w) < 0)
-                return -1;
-            if (k + 1 < words_per_line) {
-                if (fputc(' ', out) == EOF)
-                    return -1;
-            }
-        }
-        if (fputc('\n', out) == EOF)
-            return -1;
-    }
+    if (write_hex(out) < 0)
+        return -1;
     return 0;
 }
 

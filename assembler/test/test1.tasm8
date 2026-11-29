@@ -3,3 +3,5 @@ STORE R1, R0
 OUT R1, R0     # 翻到f页
 LDI R0, 0xa
 STORE R1, R0
+XOR R0, R0     # 清除 R0
+JZ 0
