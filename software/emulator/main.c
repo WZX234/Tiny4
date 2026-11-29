@@ -73,7 +73,7 @@ int main(int argc, char *argv[])
     while(1) {
         print_state();
         run(rom[(io[1] << 8) | pc]);
-        Sleep(1000);
+        Sleep(200);
     }
     return 0;
 }
@@ -92,17 +92,22 @@ void read_rom(FILE *fp)
 
 void print_state(void)
 {
-    fputs("\033[H", stdout);
-    printf("R0: %1x  R1: %1x  R2: %1x  R3: %1x \n", reg[0], reg[1], reg[2], reg[3]);
-    printf("PC: %2x ZF: %1x  CF: %1x  \n", pc, zf, cf);
-    puts("RAM:");
+    char buf [4096] = {0};
+    char tem [2048] = {0};
+    strcat(buf, "\033[2J\033[H");
+    sprintf(tem, "R0: %1x  R1: %1x  R2: %1x  R3: %1x \n", reg[0], reg[1], reg[2], reg[3]);
+    strcat(buf, tem);
+    sprintf(tem, "PC: %2x ZF: %1x  CF: %1x  \n", pc, zf, cf);
+    strcat(buf, tem);
+    strcat(buf, "RAM:\n");
     for(int i = 0; i < 8; i++) {
         for(int j = 0; j < 32; j++) {
-            printf("%1x ", ram[(i << 5) | j] & 0x0F);
+            sprintf(tem, "%1x ", ram[(i << 5) | j] & 0x0F);
+            strcat(buf, tem);
         }
-        putchar('\n');
+        strcat(buf, "\n");
     }
-
+    puts(buf);
 }
 
 // ----------------------------------------------- 指令分派 -----------------------------------------------
