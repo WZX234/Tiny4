@@ -117,10 +117,10 @@ void run(const uint8_t ins)
         in(r1, r0);
         break;
     case 0x6:  // STORE
-        store(r0, r1);
+        store(r1, r0);
         break;
     case 0x7:  // OUT
-    out(r0, r1);
+    out(r1, r0);
         break;
     case 0x8:
     case 0x9:  // JZ
