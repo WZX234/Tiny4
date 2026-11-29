@@ -605,9 +605,7 @@
       <a name="addrWidth" val="12"/>
       <a name="appearance" val="logisim_evolution"/>
       <a name="contents">addr/data: 12 8
-ca 11 c4 a8 61 ec 7e cc
-7e 5 97 c8 cc 4b 22 3a
-a0
+f3 61 71 e2 61 30 80
 </a>
     </comp>
     <comp lib="5" loc="(880,360)" name="D Flip-Flop">
