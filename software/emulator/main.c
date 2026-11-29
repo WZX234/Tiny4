@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <stdint.h>
 #include <string.h>
+#include <windows.h>
 #include <stdbool.h>
 
 #define VERSION "1.0.0"  // 版本号
@@ -21,18 +22,19 @@ bool zf, cf;    // 标志位
 uint8_t  pc;    // 程序计数器
 
 void read_rom (FILE *fp)         ;
-void run      (const uint8_t ins);
-void add      (int rd, int rs)   ;
-void adc      (int rd, int rs)   ;
-void nand     (int rd, int rs)   ;
-void xor      (int rd, int rs)   ;
-void load     (int ptr, int rd)  ;
-void in       (int ptr, int rd)  ;
-void store    (int ptr, int rs)  ;
-void out      (int ptr, int rd)  ;
-void jz       (int imm)          ;
-void jc       (int imm)          ;
-void ldi      (int rd, int imm)  ;
+void run         (const uint8_t ins);
+void add         (int rd, int rs)   ;
+void adc         (int rd, int rs)   ;
+void nand        (int rd, int rs)   ;
+void xor         (int rd, int rs)   ;
+void load        (int ptr, int rd)  ;
+void in          (int ptr, int rd)  ;
+void store       (int ptr, int rs)  ;
+void out         (int ptr, int rd)  ;
+void jz          (int imm)          ;
+void jc          (int imm)          ;
+void ldi         (int rd, int imm)  ;
+void print_state (void)             ;
 
 int main(int argc, char *argv[])
 {
@@ -68,7 +70,11 @@ int main(int argc, char *argv[])
     }
     read_rom(fp);
     fclose(fp);
-    run(rom[(io[1] << 8) | pc]);
+    while(1) {
+        print_state();
+        run(rom[(io[1] << 8) | pc]);
+        Sleep(1000);
+    }
     return 0;
 }
 
@@ -82,6 +88,21 @@ void read_rom(FILE *fp)
             break;
         rom[i] = (uint8_t)ch;
     }
+}
+
+void print_state(void)
+{
+    system("cls");
+    printf("R0: %1x  R1: %1x  R2: %1x  R3: %1x \n", reg[0], reg[1], reg[2], reg[3]);
+    printf("PC: %2x ZF: %1x  CF: %1x  \n", pc, zf, cf);
+    puts("RAM:");
+    for(int i = 0; i < 8; i++) {
+        for(int j = 0; j < 32; j++) {
+            printf("%1x ", ram[(i << 5) | j] & 0x0F);
+        }
+        putchar('\n');
+    }
+
 }
 
 // ----------------------------------------------- 指令分派 -----------------------------------------------
