@@ -68,7 +68,7 @@ int main(int argc, char *argv[])
     }
     read_rom(fp);
     fclose(fp);
-    run(rom[(io[1] << 4) | pc]);
+    run(rom[(io[1] << 8) | pc]);
     return 0;
 }
 
